@@ -5,6 +5,7 @@ using Synergy.Behaviours.Testing.Generator;
 using Synergy.Behaviours.Testing.Gherkin;
 using Synergy.Behaviours.Testing.Gherkin.File;
 using Synergy.Behaviours.Testing.Gherkin.Parser;
+using Synergy.Catalogue;
 
 namespace Synergy.Behaviours.Testing;
 
@@ -87,6 +88,6 @@ public static class FeatureGenerator
 
         var callerContent = File.ReadAllText(callerFilePath);
         var amended = callerContent.Replace(placeholder, missingMethods.ToString());
-        File.WriteAllText(callerFilePath, amended);
+        TextFile.Write(callerFilePath, amended);
     }
 }

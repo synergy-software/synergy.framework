@@ -37,6 +37,9 @@
       <Compile Include="..\..\Synergy.Catalogue\Extensions\EnumerableExtensions.cs">
         <Link>Extensions\EnumerableExtensions.cs</Link>
       </Compile>
+      <Compile Include="..\..\Synergy.Catalogue\Files\TextFile.cs">
+        <Link>Files\TextFile.cs</Link>
+      </Compile>
     </ItemGroup>
 
 </Project>

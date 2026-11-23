@@ -1,4 +1,6 @@
-﻿namespace Synergy.Behaviours.Testing.Gherkin.File;
+﻿using Synergy.Catalogue;
+
+namespace Synergy.Behaviours.Testing.Gherkin.File;
 
 internal static class GherkinReader
 {
@@ -52,13 +54,7 @@ internal static class GherkinReader
             "#    And there is one ninja less alive"
         };
 
-        using var stream = System.IO.File.CreateText(gherkinPath);
-        foreach (string line in gherkins)
-        {
-            stream.WriteLine(line);
-        }
-
-        stream.Close();
+        TextFile.Write(gherkinPath, String.Concat(gherkins.Select(line => line + "\n")));
         return gherkins;
     }
 }
