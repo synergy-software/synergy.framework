@@ -46,6 +46,9 @@
       <Compile Include="..\..\Reflection\Synergy.Reflection\CustomAttributeExtensions.cs">
         <Link>Extensions\CustomAttributeExtensions.cs</Link>
       </Compile>
+      <Compile Include="..\..\Synergy.Catalogue\Files\TextFile.cs">
+        <Link>Files\TextFile.cs</Link>
+      </Compile>
     </ItemGroup>
 
 </Project>

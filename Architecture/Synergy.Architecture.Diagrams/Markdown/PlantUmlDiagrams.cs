@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
 using PlantUml.Net;
+using Synergy.Catalogue;
 
 namespace Synergy.Architecture.Diagrams.Markdown;
 
@@ -17,8 +18,7 @@ public static class PlantUmlDiagrams
         {
             var content = File.ReadAllText(filePath);
             var newContent = GenerateDiagrams(content, filePath);
-            if (content != newContent)
-                File.WriteAllText(filePath, newContent);
+            TextFile.Write(filePath, newContent);
         }
 
         string GenerateDiagrams(string content, string markdownFilePath)
