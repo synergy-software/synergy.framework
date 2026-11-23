@@ -1,6 +1,7 @@
 ﻿using System.IO;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using Synergy.Catalogue;
 using Synergy.Contracts;
 using Synergy.Web.Api.Testing.Json;
 
@@ -64,7 +65,7 @@ namespace Synergy.Web.Api.Testing.Assertions
         private void SaveNewPattern(JToken current)
         {
             _savedPattern = current;
-            File.WriteAllText(_patternFilePath, current.ToString(Formatting.Indented));
+            TextFile.Write(_patternFilePath, current.ToString(Formatting.Indented));
         }
 
         public enum Mode

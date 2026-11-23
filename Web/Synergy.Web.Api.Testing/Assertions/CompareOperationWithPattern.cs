@@ -9,6 +9,7 @@ using System.Net.Mime;
 using System.Text;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using Synergy.Catalogue;
 using Synergy.Contracts;
 using Synergy.Web.Api.Testing.Features;
 using Synergy.Web.Api.Testing.Json;
@@ -62,7 +63,7 @@ namespace Synergy.Web.Api.Testing.Assertions
         private void SaveNewPattern(JObject current, HttpOperation operation)
         {
             _savedPattern = current;
-            File.WriteAllText(_patternFilePath,
+            TextFile.Write(_patternFilePath,
                 current.ToString(
                     Formatting.Indented,
                     operation.TestServer.Converters()

@@ -5,6 +5,7 @@ using System.Linq;
 using System.Net.Http;
 using System.Text;
 using System.Text.RegularExpressions;
+using Synergy.Catalogue;
 
 namespace Synergy.Web.Api.Testing.Features
 {
@@ -64,7 +65,7 @@ namespace Synergy.Web.Api.Testing.Features
 
             var reportText = report.ToString();
             if (filePath != null)
-                File.WriteAllText(filePath, reportText);
+                reportText = TextFile.Write(filePath, reportText);
 
             return reportText;
         }

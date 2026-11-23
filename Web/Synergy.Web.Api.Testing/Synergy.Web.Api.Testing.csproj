@@ -23,14 +23,14 @@
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugType>full</DebugType>
     <OutputPath>bin\$(Configuration)\</OutputPath>
-    <DefineConstants>TRACE;DEBUG;CODE_ANALYSIS;JETBRAINS_ANNOTATIONS;INTERNAL_POOL</DefineConstants>
+    <DefineConstants>TRACE;DEBUG;CODE_ANALYSIS;JETBRAINS_ANNOTATIONS;INTERNAL_POOL;INTERNALS</DefineConstants>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <DocumentationFile>bin\Debug\Synergy.Web.Api.Testing.XML</DocumentationFile>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
     <OutputPath>bin\$(Configuration)\</OutputPath>
-    <DefineConstants>TRACE;JETBRAINS_ANNOTATIONS;INTERNAL_POOL</DefineConstants>
+    <DefineConstants>TRACE;JETBRAINS_ANNOTATIONS;INTERNAL_POOL;INTERNALS</DefineConstants>
     <DocumentationFile>bin\Release\Synergy.Web.Api.Testing.XML</DocumentationFile>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
   </PropertyGroup>
@@ -47,6 +47,12 @@
   <ItemGroup>
     <None Include="synergy.png" Pack="true" PackagePath="" />
     <None Include="license.txt" Pack="true" PackagePath="" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\Synergy.Catalogue\Files\TextFile.cs">
+      <Link>Files\TextFile.cs</Link>
+    </Compile>
   </ItemGroup>
 
 </Project>
