@@ -1,5 +1,10 @@
 ﻿# Synergy.Documentation.Annotations
 
+## AnnotationEraser (abstract class)
+ - AnnotationEraser.Erase(
+     expression: Expression
+   ) : Expression
+
 ## CodeFilePathAttribute (attribute) : Attribute
  - FilePath: string { get; }
  - ctor(

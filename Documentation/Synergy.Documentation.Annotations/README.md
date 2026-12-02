@@ -34,6 +34,31 @@ These helpers are intended for readability, not logging or runtime validation: t
 **Example tests:** [NoteTests.ShowOff and CommentsTests](../Synergy.Documentation.Tests/Comments/NoteTests.cs).
 These examples do not generate a separate output file; the annotations explain the code without changing its result.
 
+## Use annotations inside LINQ queries
+
+A LINQ provider that translates queries (e.g. Entity Framework Core) does not know the annotation methods and fails when it meets one inside a lambda.
+`AnnotationEraser.Erase(expression)` returns the expression tree without `Note` calls and `Satisfies` extensions (such as `Business.Satisfies` from `Synergy.Contracts`).
+With Entity Framework Core 7 or newer, call it from a query expression interceptor:
+
+```csharp
+public sealed class AnnotationEraserInterceptor : IQueryExpressionInterceptor
+{
+    public Expression QueryCompilationStarting(Expression queryExpression, QueryExpressionEventData eventData)
+        => AnnotationEraser.Erase(queryExpression);
+}
+
+// when configuring the DbContext
+options.AddInterceptors(new AnnotationEraserInterceptor());
+```
+
+Then a rule can be marked where it is implemented, also inside a query:
+
+```csharp
+locations.OrderBy(location => location.Name.Satisfies(LocationsRules.LocationsAreListedInNameOrder))
+```
+
+**Example tests:** [AnnotationEraserTests](../Synergy.Documentation.Tests/Comments/AnnotationEraserTests.cs).
+
 ## Associate a type with its source file
 
 `CodeFilePathAttribute` captures a source file path at compile time. The main `Synergy.Documentation` package can use it with `CodeFile.For<T>()` to locate the file containing a type:
