@@ -21,9 +21,12 @@ partial class CalculatorFeature // Feature: Calculator
 
     [Xunit.Trait("Category", "Add")] // @Add
     [Xunit.Trait("Category", "Verify")] // @Verify
+    [Xunit.Trait("Satisfies", "CalculatorRules.AddingReturnsTheSumOfBothNumbers")] // @satisfies:CalculatorRules.AddingReturnsTheSumOfBothNumbers
     [Xunit.Fact(DisplayName = "Scenario: Add two numbers")]
     public void AddTwoNumbers() // Scenario: Add two numbers
     {
+       Satisfies(CalculatorRules.AddingReturnsTheSumOfBothNumbers);  // @satisfies:CalculatorRules.AddingReturnsTheSumOfBothNumbers
+
        Background().CalculatorBackground();
 
        CurrentScenario(

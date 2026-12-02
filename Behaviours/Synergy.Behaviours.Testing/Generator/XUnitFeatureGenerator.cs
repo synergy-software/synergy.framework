@@ -67,12 +67,47 @@ internal class XUnitFeatureGenerator
         return code;
     }
 
+    private const string SatisfiesTag = "satisfies:";
+    private static readonly Regex requirementReference = new Regex(@"^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*)*$");
+
     private void GenerateTraits(StringBuilder code, List<string> tags, string indent = "")
     {
         foreach (string tag in tags)
         {
-            code.AppendLine($"{indent}[Xunit.Trait(\"Category\", \"{tag}\")] // @{tag}");
+            if (Requirement(tag) is { } requirement)
+                code.AppendLine($"{indent}[Xunit.Trait(\"Satisfies\", \"{requirement}\")] // @{tag}");
+            else
+                code.AppendLine($"{indent}[Xunit.Trait(\"Category\", \"{tag}\")] // @{tag}");
         }
+    }
+
+    /// <summary>
+    /// Returns the requirement a <c>@satisfies:Rules.Rule</c> tag points to, or <c>null</c> for any other tag.
+    /// </summary>
+    private static string? Requirement(string tag)
+    {
+        if (!tag.StartsWith(SatisfiesTag, StringComparison.InvariantCultureIgnoreCase))
+            return null;
+
+        var requirement = tag.Substring(SatisfiesTag.Length);
+        if (!requirementReference.IsMatch(requirement))
+            throw new ArgumentException($"Tag '@{tag}' must point to a requirement as a C# member, e.g. '@satisfies:OrderRules.OrderMustHaveItems'.");
+
+        return requirement;
+    }
+
+    private static void GenerateRequirements(StringBuilder code, Scenario scenario)
+    {
+        var requirements = scenario.Tags.Select(tag => (Tag: tag, Requirement: Requirement(tag)))
+                                   .Where(tag => tag.Requirement != null)
+                                   .ToList();
+        if (requirements.Count == 0)
+            return;
+
+        foreach (var (tag, requirement) in requirements)
+            code.AppendLine($"       Satisfies({requirement});  // @{tag}");
+
+        code.AppendLine();
     }
 
     private string? GenerateBackground(StringBuilder code, Feature feature)
@@ -139,7 +174,8 @@ internal class XUnitFeatureGenerator
         }
         code.AppendLine($"    public void {methodName}({arguments}) // {scenarioOriginalTitle}");
         code.AppendLine("    {");
-        
+        GenerateRequirements(code, scenario);
+
         if (backgroundMethod != null)
             code.AppendLine($"       Background().{backgroundMethod}();");
         else

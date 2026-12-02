@@ -9,7 +9,7 @@ Feature: Calculator
 
   Rule: Adding numbers
 
-    @Add @Verify
+    @Add @Verify @satisfies:CalculatorRules.AddingReturnsTheSumOfBothNumbers
     Scenario: Add two numbers
       Given the first number is 50
       And the second number is 70
