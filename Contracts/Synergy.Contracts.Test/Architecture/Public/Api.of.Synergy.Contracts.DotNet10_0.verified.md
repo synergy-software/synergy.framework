@@ -318,6 +318,10 @@
  - Business.Rule(
      title: string
    ) : Business+Principle [MustUseReturnValue]
+ - Business.Satisfies<T>(
+     source: T?,
+     principle: Business+Principle
+   ) : T? [Extension]
  - Business.When(
      preCondition: bool,
      expression: string? [CallerArgumentExpression, Optional]

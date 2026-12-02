@@ -39,6 +39,22 @@ namespace Synergy.Contracts.Requirements
             => new Requirement(condition);
 
         /// <summary>
+        /// Marks the expression as the place where the business rule is implemented, without checking it.
+        /// Lets "Find Usages" on the rule lead to every place that implements it.
+        /// </summary>
+        /// <typeparam name="T">The type of the annotated value.</typeparam>
+        /// <param name="source">The value produced by the code that implements the rule.</param>
+        /// <param name="principle">The business rule implemented by the expression.</param>
+        /// <returns>The source value unchanged.</returns>
+        /// <remarks>
+        /// Only a <see cref="Principle"/> can be passed, so a typo or a removed rule breaks the build.
+        /// Inside a LINQ query translated by a provider (e.g. Entity Framework Core) remove the call from the expression tree first
+        /// with <c>Synergy.Documentation.Annotations.AnnotationEraser.Erase()</c>.
+        /// </remarks>
+        public static T Satisfies<T>(this T source, Principle principle)
+            => source;
+
+        /// <summary>
         /// Represents precondition chain for business requirements.
         /// </summary>
         public readonly struct Precondition : IPrecondition
