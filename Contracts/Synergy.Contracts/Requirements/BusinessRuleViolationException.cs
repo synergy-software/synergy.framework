@@ -1,12 +1,21 @@
-﻿using System;
-
-namespace Synergy.Contracts.Requirements
+﻿namespace Synergy.Contracts.Requirements
 {
-    public class BusinessRuleViolationException : Exception
+    /// <summary>
+    /// Exception thrown when a business rule is violated - an expected user error (e.g. HTTP 409).
+    /// </summary>
+    public class BusinessRuleViolationException : RuleViolationException
     {
-        public Business.Requirement Requirement { get; }
+        /// <summary>
+        /// Gets the violated business requirement.
+        /// </summary>
+        public new Business.Requirement Requirement { get; }
 
-        public BusinessRuleViolationException(string message, Business.Requirement requirement) : base(message)
+        /// <summary>
+        /// Initializes the exception.
+        /// </summary>
+        /// <param name="message">Exception message.</param>
+        /// <param name="requirement">The violated business requirement.</param>
+        public BusinessRuleViolationException(string message, Business.Requirement requirement) : base(message, requirement)
         {
             this.Requirement = requirement;
         }

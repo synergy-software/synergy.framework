@@ -327,10 +327,10 @@
      expression: string? [CallerArgumentExpression, Optional]
    ) : Business+Precondition [NullableContext, MustUseReturnValue]
 
-## Requirements.Business+IPrecondition (interface)
+## Requirements.Business+IPrecondition (interface) : IPrecondition
  - Met: bool { get; }
 
-## Requirements.Business+Precondition (struct) : Business+IPrecondition
+## Requirements.Business+Precondition (struct) : Business+IPrecondition, IPrecondition
  - Comment: string [CanBeNull] { get; }
  - Item: Business+Precondition { get; }
  - Met: bool { get; }
@@ -349,7 +349,7 @@
      condition: Func<bool>
    ) : Business+Requirement [MustUseReturnValue]
 
-## Requirements.Business+Principle (struct)
+## Requirements.Business+Principle (struct) : IPrinciple
  - Description: string [Nullable] { get; }
  - Title: string { get; }
  - ctor(
@@ -369,7 +369,7 @@
      preCondition: bool
    ) : Business+Precondition [MustUseReturnValue]
 
-## Requirements.Business+Requirement (struct)
+## Requirements.Business+Requirement (struct) : IRequirement
  - Comment: string [CanBeNull] { get; }
  - Item: Business+Requirement { get; }
  - Met: bool { get; }
@@ -392,11 +392,112 @@
      message: string
    ) : void
 
-## Requirements.BusinessRuleViolationException (exception) : Exception, ISerializable
+## Requirements.BusinessRuleViolationException (exception) : RuleViolationException, ISerializable
  - Requirement: Business+Requirement { get; }
+ - Requirement: IRequirement { get; }
  - ctor(
      message: string,
      requirement: Business+Requirement
+   )
+
+## Requirements.IPrecondition (interface)
+ - Met: bool { get; }
+
+## Requirements.IPrinciple (interface)
+ - Description: string [Nullable] { get; }
+ - Title: string { get; }
+
+## Requirements.IRequirement (interface)
+ - Comment: string { get; }
+ - Met: bool { get; }
+
+## Requirements.RuleViolationException (abstract class) : Exception, ISerializable
+ - Requirement: IRequirement { get; }
+
+## Requirements.Technical (abstract class)
+ - Technical.Requires(
+     condition: bool
+   ) : Technical+Requirement [MustUseReturnValue]
+ - Technical.Rule(
+     title: string
+   ) : Technical+Principle [MustUseReturnValue]
+ - Technical.Satisfies<T>(
+     source: T?,
+     principle: Technical+Principle
+   ) : T? [Extension]
+ - Technical.When(
+     preCondition: bool,
+     expression: string? [CallerArgumentExpression, Optional]
+   ) : Technical+Precondition [NullableContext, MustUseReturnValue]
+
+## Requirements.Technical+Precondition (struct) : IPrecondition
+ - Comment: string [Nullable] { get; }
+ - Item: Technical+Precondition { get; }
+ - Met: bool { get; }
+ - ctor(
+     preCondition: bool,
+     previous: IPrecondition? [Optional],
+     comment: string? [Optional]
+   )
+ - And(
+     preCondition: bool
+   ) : Technical+Precondition [MustUseReturnValue]
+ - Requires(
+     condition: bool
+   ) : Technical+Requirement [MustUseReturnValue]
+ - Requires(
+     condition: Func<bool>
+   ) : Technical+Requirement [MustUseReturnValue]
+
+## Requirements.Technical+Principle (struct) : IPrinciple
+ - Description: string [Nullable] { get; }
+ - Title: string { get; }
+ - ctor(
+     title: string,
+     description: string? [Nullable, Optional]
+   )
+ - Details(
+     description: string
+   ) : Technical+Principle
+ - Requires(
+     condition: bool
+   ) : Technical+Requirement [MustUseReturnValue]
+ - Throws(
+     exception: Exception
+   ) : void
+ - When(
+     preCondition: bool
+   ) : Technical+Precondition [MustUseReturnValue]
+
+## Requirements.Technical+Requirement (struct) : IRequirement
+ - Comment: string [Nullable] { get; }
+ - Item: Technical+Requirement { get; }
+ - Met: bool { get; }
+ - ctor(
+     condition: bool
+   )
+ - ctor(
+     precondition: Technical+Precondition?,
+     condition: bool
+   )
+ - ctor(
+     precondition: Technical+Precondition?,
+     condition: Func<bool>,
+     comment: string? [Nullable, Optional]
+   )
+ - Throws(
+     exception: Exception
+   ) : void
+ - Throws(
+     message: string
+   ) : void
+
+## Requirements.TechnicalRuleViolationException (exception) : RuleViolationException, ISerializable
+ - Requirement: Technical+Requirement { get; }
+ - Requirement: IRequirement { get; }
+ - ctor(
+     message: string,
+     requirement: Technical+Requirement
    )
 
 ## Violation (struct)

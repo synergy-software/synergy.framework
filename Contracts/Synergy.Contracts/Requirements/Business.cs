@@ -59,18 +59,18 @@ namespace Synergy.Contracts.Requirements
         /// </summary>
         public readonly struct Precondition : IPrecondition
         {
-            private readonly IPrecondition? previous;
-            private readonly bool met;
+            private readonly PreconditionChain chain;
+
             /// <summary>
             /// Gets a value indicating whether all preconditions in the chain are met.
             /// </summary>
-            public bool Met => (this.previous?.Met ?? true) && this.met;
+            public bool Met => this.chain.Met;
 
             /// <summary>
             /// Gets precondition description.
             /// </summary>
             [CanBeNull]
-            public string Comment { get; }
+            public string Comment => this.chain.Comment!; // [CanBeNull] kept for backward compatibility of the public API
 
             /// <summary>
             /// Initializes precondition.
@@ -79,11 +79,10 @@ namespace Synergy.Contracts.Requirements
             /// <param name="previous">Previous precondition in chain.</param>
             /// <param name="comment">Precondition description.</param>
             public Precondition(bool preCondition, [CanBeNull] IPrecondition previous = null, [CanBeNull] string comment = null)
-            {
-                this.met = preCondition;
-                this.previous = previous;
-                this.Comment = comment;
-            }
+                => this.chain = new PreconditionChain(preCondition, previous, comment);
+
+            private Precondition(PreconditionChain chain)
+                => this.chain = chain;
 
             // ReSharper disable once HeapView.BoxingAllocation
             /// <summary>
@@ -100,11 +99,11 @@ namespace Synergy.Contracts.Requirements
             /// </summary>
             /// <param name="when">Precondition description.</param>
             /// <returns>Precondition chain with updated description.</returns>
-            public Precondition this[[NotNull] string when] 
-                => new Precondition(this.Met, this.previous, when.OrFailIfWhiteSpace(nameof(when)));
+            public Precondition this[[NotNull] string when]
+                => new Precondition(this.chain.Described(when.OrFailIfWhiteSpace(nameof(when))));
 
             // TODO: Marcin Celej [from: Marcin Celej on: 27-05-2026]: add here [CallerArgumentExpression]
-            
+
             /// <summary>
             /// Creates requirement under this precondition.
             /// </summary>
@@ -130,54 +129,40 @@ namespace Synergy.Contracts.Requirements
             /// <inheritdoc />
             [NotNull]
             public override string ToString()
-            {
-                string precondition = this.Comment ?? "__PRECONDITION__";
-
-                if (this.previous == null)
-                    return $"WHEN {precondition}";
-
-                return $"{this.previous} AND {precondition}";
-            }
+                => this.chain.ToString();
         }
 
         /// <summary>
         /// Represents precondition state.
         /// </summary>
-        public interface IPrecondition
+        /// <remarks>
+        /// Kept for backward compatibility - <see cref="Requirements.IPrecondition"/> is shared by all rule kinds.
+        /// </remarks>
+        public interface IPrecondition : Requirements.IPrecondition
         {
             /// <summary>
             /// Gets a value indicating whether precondition is met.
             /// </summary>
-            bool Met { get; }
+            new bool Met { get; }
         }
-        
+
         /// <summary>
         /// Represents business requirement with optional precondition.
         /// </summary>
-        public readonly struct Requirement
+        public readonly struct Requirement : IRequirement
         {
-            private readonly Precondition? _precondition;
-            private readonly Func<bool> _condition;
+            private readonly RequirementCheck check;
 
             /// <summary>
             /// Gets requirement description.
             /// </summary>
             [CanBeNull]
-            public string Comment { get; }
-            
+            public string Comment => this.check.Comment!; // [CanBeNull] kept for backward compatibility of the public API
+
             /// <summary>
             /// Gets a value indicating whether requirement is met.
             /// </summary>
-            public bool Met
-            {
-                get
-                {
-                    if (this._precondition?.Met == false)
-                        return true;
-
-                    return this._condition.Invoke();
-                }
-            }
+            public bool Met => this.check.Met;
 
             /// <summary>
             /// Initializes requirement without precondition.
@@ -205,11 +190,10 @@ namespace Synergy.Contracts.Requirements
             /// <param name="condition">Requirement predicate.</param>
             /// <param name="comment">Requirement description.</param>
             public Requirement(Precondition? precondition, Func<bool> condition, [CanBeNull] string comment = null)
-            {
-                this._precondition = precondition;
-                this._condition = condition;
-                this.Comment = comment;
-            }
+                => this.check = new RequirementCheck((IPrecondition?)precondition, condition, comment);
+
+            private Requirement(RequirementCheck check)
+                => this.check = check;
 
             /// <summary>
             /// Sets description for requirement.
@@ -217,42 +201,32 @@ namespace Synergy.Contracts.Requirements
             /// <param name="rule">Requirement description.</param>
             /// <returns>Requirement with updated description.</returns>
             public Requirement this[[NotNull] string rule]
-                => new Requirement(this._precondition, this._condition, rule.OrFailIfWhiteSpace(nameof(rule)));
+                => new Requirement(this.check.Described(rule.OrFailIfWhiteSpace(nameof(rule))));
 
             /// <summary>
             /// Throws <see cref="BusinessRuleViolationException" /> with specified message when requirement is not met.
             /// </summary>
             /// <param name="message">Exception message.</param>
             public void Throws(string message)
-                => Throws(new BusinessRuleViolationException(message, this));
+                => this.Throws(new BusinessRuleViolationException(message, this));
 
             /// <summary>
             /// Throws specified exception when requirement is not met.
             /// </summary>
             /// <param name="exception">Exception to throw.</param>
             public void Throws(Exception exception)
-            {
-                if (this.Met == false)
-                    throw exception;
-            }
+                => this.check.Throws(exception);
 
             /// <inheritdoc />
             [NotNull]
             public override string ToString()
-            {
-                string requirement = this.Comment ?? "__REQUIREMENT__";
-
-                if (this._precondition != null)
-                    return $"{this._precondition.ToString()} THEN {requirement}";
-
-                return requirement;
-            }
+                => this.check.ToString();
         }
-        
+
         /// <summary>
         /// Represents business rule metadata and entry points for checks.
         /// </summary>
-        public readonly struct Principle
+        public readonly struct Principle : IPrinciple
         {
             /// <summary>
             /// Gets rule title.
