@@ -11,7 +11,7 @@
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <Description>Support for automated generation of diagrams from code.</Description>
         <Copyright>Copyright © Synergy Marcin Celej 2024</Copyright>
-        <PackageProjectUrl>https://github.com/synergy-software/synergy.framework/blob/3.0.4/Architecture/README.md</PackageProjectUrl>
+        <PackageProjectUrl>https://github.com/synergy-software/synergy.framework/blob/master/Architecture/README.md</PackageProjectUrl>
         <PackageIcon>synergy.png</PackageIcon>
         <PackageTags>Diagrams as Code, Docs as Code</PackageTags>
         <AssemblyVersion>$(Version)</AssemblyVersion>

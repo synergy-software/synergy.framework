@@ -10,7 +10,7 @@
     <Authors>Synergy Marcin Celej</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <!-- TODO: Prepare docs  -->
-    <PackageProjectUrl>https://github.com/synergy-software/synergy.framework/wiki/Contracts</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/synergy-software/synergy.framework/tree/master/Web/Synergy.Web.Api.Testing</PackageProjectUrl>
     <PackageIcon>synergy.png</PackageIcon>
     <Description>Web API Testing support</Description>
     <Copyright>Copyright © Synergy Marcin Celej 2024</Copyright>
