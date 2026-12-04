@@ -11,7 +11,6 @@ partial class README
     [Fact]
     public void Generate()
     {
-        // TODO: Marcin Celej [from: Marcin Celej on: 03-02-2024]: Prepare full description of Contract checks
         var content = this.TransformText();
         File.WriteAllText(readmeFile.FilePath, content);
     }
