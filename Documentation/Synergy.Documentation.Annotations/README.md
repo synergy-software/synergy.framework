@@ -37,7 +37,7 @@ These examples do not generate a separate output file; the annotations explain t
 ## Use annotations inside LINQ queries
 
 A LINQ provider that translates queries (e.g. Entity Framework Core) does not know the annotation methods and fails when it meets one inside a lambda.
-`AnnotationEraser.Erase(expression)` returns the expression tree without `Note` calls and `Satisfies` extensions (such as `Business.Satisfies` from `Synergy.Contracts`).
+`AnnotationEraser.Erase(expression)` returns the expression tree without `Note` calls and `Satisfies` extensions (such as `Business.Satisfies` and `Technical.Satisfies` from `Synergy.Contracts`).
 With Entity Framework Core 7 or newer, call it from a query expression interceptor:
 
 ```csharp

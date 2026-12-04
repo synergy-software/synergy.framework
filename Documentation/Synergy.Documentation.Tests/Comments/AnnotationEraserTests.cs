@@ -10,12 +10,26 @@ public class AnnotationEraserTests
         .Rule("Locations are listed in name order")
         .Details("Without a sort parameter the Locations are listed by Name.");
 
+    private static readonly Technical.Principle NamesAreComparedOrdinally = Technical
+        .Rule("Names are compared ordinally")
+        .Details("Sorting does not depend on the culture of the server.");
+
     private record Location(string Name, bool IsDeleted);
 
     [Fact]
     public void ErasesBusinessRuleAnnotationsFromExpressionTree()
     {
         Expression<Func<Location, string>> sortKey = location => location.Name.Satisfies(LocationsAreListedInNameOrder);
+
+        var erased = (LambdaExpression)AnnotationEraser.Erase(sortKey);
+
+        Assert.Equal("location => location.Name", erased.ToString());
+    }
+
+    [Fact]
+    public void ErasesTechnicalRuleAnnotationsFromExpressionTree()
+    {
+        Expression<Func<Location, string>> sortKey = location => location.Name.Satisfies(NamesAreComparedOrdinally);
 
         var erased = (LambdaExpression)AnnotationEraser.Erase(sortKey);
 
